@@ -959,14 +959,14 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
                                     value={formData.category}
                                     onChange={handleChange}
                                 />
-                                <InputField
+                                {/* <InputField
                                     label="Type"
                                     name="type"
                                     type="select"
                                     options={['Asset', 'Consumable', 'Non-Consumable']}
                                     value={formData.type}
                                     onChange={handleChange}
-                                />
+                                /> */}
                                 <InputField
                                     label="Brand/Manufacturer"
                                     name="brand"
@@ -1004,14 +1004,14 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
                                     value={formData.mfgDate}
                                     onChange={handleChange}
                                 />
-                                <InputField
+                                {/* <InputField
                                     label="Country of Origin"
                                     name="origin"
                                     type="select"
                                     options={['India', 'China', 'USA', 'Germany', 'Japan', 'South Korea', 'Taiwan']}
                                     value={formData.origin}
                                     onChange={handleChange}
-                                />
+                                /> */}
                                 <InputField
                                     label="Status"
                                     name="status"
@@ -1082,14 +1082,14 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
                                     onChange={handleChange}
                                     placeholder="Enter supplier email"
                                 />
-                                <InputField
+                                {/* <InputField
                                     label="Payment Mode"
                                     name="paymentMode"
                                     type="select"
                                     options={['Online', 'Cash', 'Credit', 'Cheque', 'Bank Transfer']}
                                     value={formData.paymentMode}
                                     onChange={handleChange}
-                                />
+                                /> */}
                             </div>
                         </section>
 
@@ -1123,21 +1123,21 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
                                     onChange={handleChange}
                                     placeholder="Employee or team name"
                                 />
-                                <InputField
+                                {/* <InputField
                                     label="Usage Type"
                                     name="usageType"
                                     type="select"
                                     options={['Internal', 'External', 'Rental', 'Leased']}
                                     value={formData.usageType}
                                     onChange={handleChange}
-                                />
-                                <InputField
+                                /> */}
+                                {/* <InputField
                                     label="Storage Location"
                                     name="storageLoc"
                                     value={formData.storageLoc}
                                     onChange={handleChange}
                                     placeholder="Rack / Room / Shelf details"
-                                />
+                                /> */}
                                 <InputField
                                     label="Responsible Person"
                                     name="responsiblePerson"
@@ -1253,19 +1253,19 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
 
                                 {formData.maintenanceRequired === 'Yes' && (
                                     <>
-                                        <InputField
+                                        {/* <InputField
                                             label="Maintenance Type"
                                             name="maintenanceType"
                                             type="select"
                                             options={['Preventive', 'Breakdown', 'Predictive', 'Corrective']}
                                             value={formData.maintenanceType}
                                             onChange={handleChange}
-                                        />
+                                        /> */}
                                         <InputField
                                             label="Frequency"
                                             name="frequency"
                                             type="select"
-                                            options={['Daily', 'Weekly', 'Monthly', 'Quarterly', 'Half-Yearly', 'Yearly']}
+                                            options={['Monthly', 'Quarterly', 'Half-Yearly', 'Yearly']}
                                             value={formData.frequency}
                                             onChange={handleChange}
                                         />
@@ -1292,14 +1292,14 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
                                             placeholder="Assigned technician"
                                         />
                                         <div className="md:col-span-2">
-                                            <InputField
+                                            {/* <InputField
                                                 label="Maintenance Notes"
                                                 name="maintenanceNotes"
                                                 type="textarea"
                                                 value={formData.maintenanceNotes}
                                                 onChange={handleChange}
                                                 placeholder="Special instructions or notes"
-                                            />
+                                            /> */}
                                         </div>
                                     </>
                                 )}
@@ -1413,7 +1413,7 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
                         </section>
 
                         {/* SECTION 8: Financial & Depreciation */}
-                        <section>
+                        {/* <section>
                             <SectionHeader
                                 title="SECTION 8: Financial & Depreciation"
                                 subtitle="Asset valuation and depreciation details"
@@ -1452,12 +1452,12 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
                                     placeholder="Scrap value"
                                 />
                             </div>
-                        </section>
+                        </section> */}
 
                         {/* SECTION 9: Notes & Remarks */}
-                        <section>
+                        {/* <section>
                             <SectionHeader
-                                title="SECTION 9: Notes & Remarks"
+                                title="SECTION 8: Notes & Remarks"
                                 subtitle="Additional information and observations"
                             />
                             <div className="grid grid-cols-1 gap-4">
@@ -1486,12 +1486,12 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
                                     onChange={handleChange}
                                 />
                             </div>
-                        </section>
+                        </section> */}
 
                         {/* SECTION 10: Repair Details */}
                         <section>
                             <SectionHeader
-                                title="SECTION 10: Repair History"
+                                title="SECTION 8: Repair History"
                                 subtitle="Past repair and maintenance records - Will be saved in Product_Repairs sheet"
                             />
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

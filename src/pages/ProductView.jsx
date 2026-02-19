@@ -8,7 +8,8 @@ import {
   AlertCircle, Truck, Clipboard, Download, History, 
   AlertTriangle, Image as ImageIcon, Phone, Mail,
   User, Tag, FileText, Layers,
-  ChevronDown, ChevronUp, ExternalLink, Printer, Share2
+  ChevronDown, ChevronUp, ExternalLink, Printer, Share2,
+  Building2, QrCode, Link as LinkIcon, Globe
 } from 'lucide-react';
 
 const ProductView = () => {
@@ -32,6 +33,7 @@ const ProductView = () => {
     financial: false,
     warranty: false,
     location: false,
+    supplier: false,
     maintenance: false,
     repairs: false,
     notes: false,
@@ -171,47 +173,48 @@ const ProductView = () => {
       {/* Modern Header with Glassmorphism */}
       <div className="sticky top-0 z-20 bg-white/80 backdrop-blur-xl shadow-lg border-b border-white/20">
         <div className="max-w-6xl mx-auto px-4">
-          <div className="py-4">
-            <div className="flex items-center justify-between mb-3">
+          <div className="py-3 sm:py-4">
+            <div className="flex items-center justify-between mb-2 sm:mb-3">
               <button
                 onClick={() => navigate(-1)}
-                className="flex items-center gap-2 text-gray-600 hover:text-gray-900 font-medium text-sm transition-colors hover:gap-3 duration-200"
+                className="flex items-center gap-1 sm:gap-2 text-gray-600 hover:text-gray-900 font-medium text-sm transition-colors hover:gap-2 sm:hover:gap-3 duration-200"
               >
-                <span className="text-lg">←</span> Back
+                <span className="text-base sm:text-lg">←</span> 
+                <span className="hidden sm:inline">Back</span>
               </button>
-              <div className="flex items-center gap-3">
-                <button className="p-2.5 hover:bg-gray-100 rounded-xl transition-all duration-200 hover:shadow-md">
-                  <Printer className="w-5 h-5 text-gray-600" />
+              <div className="flex items-center gap-2 sm:gap-3">
+                <button className="p-2 sm:p-2.5 hover:bg-gray-100 rounded-xl transition-all duration-200 hover:shadow-md">
+                  <Printer className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
                 </button>
-                <button className="p-2.5 hover:bg-gray-100 rounded-xl transition-all duration-200 hover:shadow-md">
-                  <Share2 className="w-5 h-5 text-gray-600" />
+                <button className="p-2 sm:p-2.5 hover:bg-gray-100 rounded-xl transition-all duration-200 hover:shadow-md">
+                  <Share2 className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
                 </button>
               </div>
             </div>
             
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-gray-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent mb-2">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold bg-gradient-to-r from-gray-900 via-blue-900 to-indigo-900 bg-clip-text text-transparent mb-2 break-words pr-4">
                 {product.productName || 'Product Details'}
               </h1>
-              <div className="flex items-center flex-wrap gap-2.5">
-                <span className="inline-flex items-center bg-gradient-to-r from-gray-100 to-gray-200 text-gray-800 text-sm font-semibold px-3 py-1.5 rounded-full shadow-sm">
-                  <Tag className="w-3.5 h-3.5 mr-1.5" />
-                  {productSn}
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center bg-gradient-to-r from-gray-100 to-gray-200 text-gray-800 text-xs sm:text-sm font-semibold px-2 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-sm">
+                  <Tag className="w-3 h-3 sm:w-3.5 sm:h-3.5 mr-1 sm:mr-1.5" />
+                  <span className="truncate max-w-[150px] sm:max-w-none">{productSn}</span>
                 </span>
-                <span className={`inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold shadow-sm ${
+                <span className={`inline-flex items-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm ${
                   isActive 
                     ? 'bg-gradient-to-r from-green-500 to-emerald-500 text-white' 
                     : 'bg-gradient-to-r from-red-500 to-pink-500 text-white'
                 }`}>
                   {isActive ? (
-                    <CheckCircle className="w-3.5 h-3.5 mr-1.5" />
+                    <CheckCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 mr-1 sm:mr-1.5" />
                   ) : (
-                    <XCircle className="w-3.5 h-3.5 mr-1.5" />
+                    <XCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 mr-1 sm:mr-1.5" />
                   )}
-                  {product.status}
+                  <span className="truncate">{product.status}</span>
                 </span>
                 {product.brand && (
-                  <span className="text-sm text-gray-600 font-medium">• {product.brand}</span>
+                  <span className="text-xs sm:text-sm text-gray-600 font-medium">• {product.brand}</span>
                 )}
               </div>
             </div>
@@ -220,20 +223,14 @@ const ProductView = () => {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-6xl mx-auto px-4 py-6">
-        {/* Modern Quick Stats Bar with Gradients */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+      <div className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
+        {/* Modern Quick Stats Bar - Mobile Optimized */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 mb-4 sm:mb-6">
           <StatCard 
             icon={DollarSign}
             value={formatCurrency(product.assetValue || product.cost)}
             label="Asset Value"
             gradient="from-blue-500 to-blue-600"
-          />
-          <StatCard 
-            icon={Package}
-            value={product.qty || product.quantity || 1}
-            label="Quantity"
-            gradient="from-green-500 to-emerald-600"
           />
           <StatCard 
             icon={Shield}
@@ -247,11 +244,17 @@ const ProductView = () => {
             label="Maintenance"
             gradient={product.maintenance === 'Yes' ? "from-orange-500 to-amber-600" : "from-gray-500 to-gray-600"}
           />
+          <StatCard 
+            icon={Calendar}
+            value={formatDate(product.assetDate) || '-'}
+            label="Asset Date"
+            gradient="from-purple-500 to-purple-600"
+          />
         </div>
 
         {/* Main Content Grid */}
-        <div className="space-y-4">
-          {/* Basic Information Section */}
+        <div className="space-y-3 sm:space-y-4">
+          {/* Basic Information Section - Mobile Optimized */}
           <CollapsibleSection
             title="Basic Information"
             icon={Package}
@@ -259,7 +262,7 @@ const ProductView = () => {
             onToggle={() => toggleSection('basic')}
             gradient="from-blue-500 to-indigo-600"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="space-y-2 sm:space-y-3">
               <InfoField label="Product Name" value={product.productName} />
               <InfoField label="Category" value={product.category} />
               <InfoField label="Type" value={product.type} />
@@ -267,7 +270,6 @@ const ProductView = () => {
               <InfoField label="Model" value={product.model} />
               <InfoField label="SKU" value={product.sku} />
               <InfoField label="Serial No" value={productSn} />
-              <InfoField label="Origin" value={product.origin} />
               <InfoField label="Mfg Date" value={formatDate(product.mfgDate)} />
               <InfoField label="Condition" value={product.condition} />
             </div>
@@ -281,14 +283,9 @@ const ProductView = () => {
             onToggle={() => toggleSection('financial')}
             gradient="from-green-500 to-emerald-600"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="space-y-2 sm:space-y-3">
               <InfoField label="Asset Value" value={formatCurrency(product.assetValue)} />
               <InfoField label="Purchase Cost" value={formatCurrency(product.cost)} />
-              <InfoField label="Quantity" value={product.qty || product.quantity} />
-              <InfoField label="Depreciation Method" value={product.depMethod} />
-              <InfoField label="Depreciation Rate" value={product.depRate ? `${product.depRate}%` : '-'} />
-              <InfoField label="Asset Life" value={product.assetLife ? `${product.assetLife} years` : '-'} />
-              <InfoField label="Residual Value" value={formatCurrency(product.residualValue)} />
               <InfoField label="Invoice No" value={product.invoiceNo} />
               <InfoField label="Asset Date" value={formatDate(product.assetDate)} />
             </div>
@@ -302,19 +299,19 @@ const ProductView = () => {
             onToggle={() => toggleSection('warranty')}
             gradient="from-teal-500 to-cyan-600"
           >
-            <div className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-3 sm:space-y-4">
+              <div className="space-y-2">
                 <InfoField label="Warranty Available" value={product.warranty} highlight={product.warranty === 'Yes'} />
                 <InfoField label="AMC Contract" value={product.amc} highlight={product.amc === 'Yes'} />
               </div>
               
               {product.warranty === 'Yes' && (
-                <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 border-2 border-green-200 shadow-sm">
-                  <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2 text-base">
+                <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-3 sm:p-4 border-2 border-green-200 shadow-sm">
+                  <h4 className="font-bold text-green-800 mb-2 sm:mb-3 flex items-center gap-2 text-sm sm:text-base">
                     <Shield className="w-4 h-4" />
                     Warranty Details
                   </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="space-y-2">
                     <InfoField label="Warranty Provider" value={product.warrantyProvider} />
                     <InfoField label="Warranty Start" value={formatDate(product.warrantyStart)} />
                     <InfoField label="Warranty End" value={formatDate(product.warrantyEnd)} />
@@ -324,12 +321,12 @@ const ProductView = () => {
               )}
 
               {product.amc === 'Yes' && (
-                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border-2 border-blue-200 shadow-sm">
-                  <h4 className="font-bold text-blue-800 mb-3 flex items-center gap-2 text-base">
+                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-3 sm:p-4 border-2 border-blue-200 shadow-sm">
+                  <h4 className="font-bold text-blue-800 mb-2 sm:mb-3 flex items-center gap-2 text-sm sm:text-base">
                     <FileText className="w-4 h-4" />
                     AMC Details
                   </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="space-y-2">
                     <InfoField label="AMC Provider" value={product.amcProvider} />
                     <InfoField label="AMC Start" value={formatDate(product.amcStart)} />
                     <InfoField label="AMC End" value={formatDate(product.amcEnd)} />
@@ -339,7 +336,7 @@ const ProductView = () => {
             </div>
           </CollapsibleSection>
 
-          {/* Location & Ownership Section */}
+          {/* Location & Ownership Section - Updated fields */}
           <CollapsibleSection
             title="Location & Ownership"
             icon={MapPin}
@@ -347,47 +344,46 @@ const ProductView = () => {
             onToggle={() => toggleSection('location')}
             gradient="from-indigo-500 to-purple-600"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="space-y-2">
               <InfoField label="Location" value={product.location} />
               <InfoField label="Department" value={product.department} />
               <InfoField label="Assigned To" value={product.assignedTo} />
               <InfoField label="Responsible Person" value={product.responsible || product.responsiblePerson} />
-              <InfoField label="Storage Location" value={product.storageLoc} />
-              <InfoField label="Usage Type" value={product.usageType} />
             </div>
           </CollapsibleSection>
 
-          {/* Supplier Information */}
+          {/* Supplier Information - Updated with phone and email only */}
           {(product.supplier || product.supplierName || product.supplierPhone || product.supplierEmail) && (
             <CollapsibleSection
               title="Supplier Information"
-              icon={Truck}
-              isExpanded={expandedSections.location}
-              onToggle={() => toggleSection('location')}
+              icon={Building2}
+              isExpanded={expandedSections.supplier}
+              onToggle={() => toggleSection('supplier')}
               gradient="from-purple-500 to-pink-600"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
                 <InfoField label="Supplier Name" value={product.supplier || product.supplierName} />
-                <InfoField label="Payment Mode" value={product.payment || product.paymentMode} />
                 {product.supplierPhone && (
                   <InfoField 
-                    label="Supplier Phone" 
+                    label="Phone" 
                     value={product.supplierPhone}
                     icon={<Phone className="w-3.5 h-3.5" />}
+                    isContact
                   />
                 )}
                 {product.supplierEmail && (
                   <InfoField 
-                    label="Supplier Email" 
+                    label="Email" 
                     value={product.supplierEmail}
                     icon={<Mail className="w-3.5 h-3.5" />}
+                    isContact
                   />
                 )}
               </div>
             </CollapsibleSection>
           )}
 
-          {/* Maintenance Section */}
+          {/* Maintenance Section - Simplified fields */}
           <CollapsibleSection
             title="Maintenance Details"
             icon={Settings}
@@ -395,22 +391,11 @@ const ProductView = () => {
             onToggle={() => toggleSection('maintenance')}
             gradient="from-orange-500 to-red-600"
           >
-            <div className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <InfoField label="Maintenance Required" value={product.maintenance} />
-                <InfoField label="Maintenance Type" value={product.maintenanceType} />
-                <InfoField label="Frequency" value={product.frequency} />
-                <InfoField label="Next Service" value={formatDate(product.nextService)} />
-                <InfoField label="Priority" value={product.priority} />
-                <InfoField label="Technician" value={product.technician} />
-              </div>
-              
-              {product.maintenanceNotes && (
-                <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border-2 border-amber-200 shadow-sm">
-                  <h4 className="font-bold text-amber-800 mb-2 text-sm">Maintenance Notes</h4>
-                  <p className="text-gray-700 text-sm leading-relaxed">{product.maintenanceNotes}</p>
-                </div>
-              )}
+            <div className="space-y-2">
+              <InfoField label="Maintenance Required" value={product.maintenance} />
+              <InfoField label="Next Service" value={formatDate(product.nextService)} />
+              <InfoField label="Priority" value={product.priority} />
+              <InfoField label="Technician" value={product.technician} />
             </div>
           </CollapsibleSection>
 
@@ -422,65 +407,66 @@ const ProductView = () => {
             onToggle={() => toggleSection('repairs')}
             gradient="from-rose-500 to-pink-600"
           >
-            <div className="space-y-4">
-              {/* Modern Summary Stats */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl p-3 border-2 border-rose-200 shadow-sm hover:shadow-md transition-shadow">
-                  <p className="text-xs text-rose-600 font-semibold uppercase tracking-wide">Total Repairs</p>
-                  <p className="text-2xl font-bold text-rose-700 mt-1">{repairs.length}</p>
+            <div className="space-y-3 sm:space-y-4">
+              {/* Modern Summary Stats - Mobile Optimized */}
+              <div className="grid grid-cols-2 gap-2">
+                <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl p-2 sm:p-3 border-2 border-rose-200 shadow-sm hover:shadow-md transition-shadow">
+                  <p className="text-[10px] sm:text-xs text-rose-600 font-semibold uppercase tracking-wide">Total Repairs</p>
+                  <p className="text-lg sm:text-2xl font-bold text-rose-700 mt-0.5 sm:mt-1">{repairs.length}</p>
                 </div>
-                <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl p-3 border-2 border-rose-200 shadow-sm hover:shadow-md transition-shadow">
-                  <p className="text-xs text-rose-600 font-semibold uppercase tracking-wide">Total Cost</p>
-                  <p className="text-xl font-bold text-rose-700 mt-1">
+                <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl p-2 sm:p-3 border-2 border-rose-200 shadow-sm hover:shadow-md transition-shadow">
+                  <p className="text-[10px] sm:text-xs text-rose-600 font-semibold uppercase tracking-wide">Total Cost</p>
+                  <p className="text-base sm:text-xl font-bold text-rose-700 mt-0.5 sm:mt-1">
                     {formatCurrency(repairs.reduce((sum, r) => sum + (parseFloat(r.repairCost) || 0), 0))}
                   </p>
                 </div>
-                <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl p-3 border-2 border-rose-200 shadow-sm hover:shadow-md transition-shadow">
-                  <p className="text-xs text-rose-600 font-semibold uppercase tracking-wide">Last Repair</p>
-                  <p className="text-sm font-bold text-rose-700 mt-1">
+                <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl p-2 sm:p-3 border-2 border-rose-200 shadow-sm hover:shadow-md transition-shadow">
+                  <p className="text-[10px] sm:text-xs text-rose-600 font-semibold uppercase tracking-wide">Last Repair</p>
+                  <p className="text-xs sm:text-sm font-bold text-rose-700 mt-0.5 truncate">
                     {repairs.length > 0 ? formatDate(repairs[0].repairDate) : '-'}
                   </p>
                 </div>
-                <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl p-3 border-2 border-rose-200 shadow-sm hover:shadow-md transition-shadow">
-                  <p className="text-xs text-rose-600 font-semibold uppercase tracking-wide">Parts Changed</p>
-                  <p className="text-2xl font-bold text-rose-700 mt-1">
+                <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl p-2 sm:p-3 border-2 border-rose-200 shadow-sm hover:shadow-md transition-shadow">
+                  <p className="text-[10px] sm:text-xs text-rose-600 font-semibold uppercase tracking-wide">Parts Changed</p>
+                  <p className="text-lg sm:text-2xl font-bold text-rose-700 mt-0.5 sm:mt-1">
                     {repairs.filter(r => r.partChanged === 'Yes').length}
                   </p>
                 </div>
               </div>
 
-              {/* Repair List */}
+              {/* Repair List - Mobile Optimized */}
               {repairs.length > 0 ? (
-                <div className="space-y-3">
+                <div className="space-y-2 sm:space-y-3">
                   {repairs.map((repair, index) => (
-                    <div key={index} className="bg-white rounded-xl border-2 border-gray-200 p-4 hover:shadow-lg transition-all duration-200 hover:border-rose-300">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-3">
+                    <div key={index} className="bg-white rounded-xl border-2 border-gray-200 p-3 sm:p-4 hover:shadow-lg transition-all duration-200 hover:border-rose-300">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 sm:mb-3">
                         <div className="mb-2 sm:mb-0">
-                          <div className="flex items-center gap-2 mb-1.5">
-                            <span className="bg-gradient-to-r from-rose-500 to-pink-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="bg-gradient-to-r from-rose-500 to-pink-600 text-white text-xs font-bold px-2 py-1 rounded-full shadow-sm">
                               #{repairs.length - index}
                             </span>
-                            <span className="font-bold text-gray-900 text-base">
+                            <span className="font-bold text-gray-900 text-sm sm:text-base">
                               {formatDate(repair.repairDate)}
                             </span>
                           </div>
-                          <div className="flex items-center gap-2 text-sm text-gray-600">
-                            <User className="w-3.5 h-3.5" />
-                            <span className="font-medium">Technician:</span> {repair.technician || 'N/A'}
+                          <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-600">
+                            <User className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                            <span className="font-medium">Technician:</span> 
+                            <span className="truncate max-w-[120px] sm:max-w-none">{repair.technician || 'N/A'}</span>
                           </div>
                         </div>
-                        <div className="text-right bg-gradient-to-br from-rose-50 to-pink-50 rounded-lg px-4 py-2 border border-rose-200">
-                          <p className="text-xs text-rose-600 font-semibold uppercase tracking-wide">Repair Cost</p>
-                          <p className="text-xl font-bold text-rose-700 mt-0.5">
+                        <div className="sm:text-right bg-gradient-to-br from-rose-50 to-pink-50 rounded-lg px-3 py-2 border border-rose-200">
+                          <p className="text-[10px] sm:text-xs text-rose-600 font-semibold uppercase tracking-wide">Repair Cost</p>
+                          <p className="text-base sm:text-xl font-bold text-rose-700">
                             {formatCurrency(repair.repairCost)}
                           </p>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-4 mb-3">
+                      <div className="grid grid-cols-2 gap-2 sm:gap-4 mb-2 sm:mb-3">
                         <div>
-                          <p className="text-xs text-gray-500 font-medium mb-1">Parts Changed</p>
-                          <span className={`inline-block px-3 py-1 rounded-lg text-sm font-bold shadow-sm ${
+                          <p className="text-[10px] sm:text-xs text-gray-500 font-medium mb-1">Parts Changed</p>
+                          <span className={`inline-block px-2 py-1 rounded-lg text-xs sm:text-sm font-bold shadow-sm ${
                             repair.partChanged === 'Yes' 
                               ? 'bg-gradient-to-r from-green-500 to-emerald-500 text-white' 
                               : 'bg-gray-200 text-gray-700'
@@ -489,26 +475,26 @@ const ProductView = () => {
                           </span>
                         </div>
                         <div>
-                          <p className="text-xs text-gray-500 font-medium mb-1">Logged Date</p>
-                          <p className="text-sm text-gray-700 font-bold">
+                          <p className="text-[10px] sm:text-xs text-gray-500 font-medium mb-1">Logged Date</p>
+                          <p className="text-xs sm:text-sm text-gray-700 font-bold">
                             {formatDate(repair.createdDate)}
                           </p>
                         </div>
                       </div>
 
                       {repair.partChanged === 'Yes' && (
-                        <div className="mt-3 pt-3 border-t-2 border-dashed border-gray-200">
-                          <p className="text-sm font-bold text-gray-700 mb-2">Parts Replaced:</p>
-                          <div className="flex flex-wrap gap-2">
+                        <div className="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t-2 border-dashed border-gray-200">
+                          <p className="text-xs sm:text-sm font-bold text-gray-700 mb-2">Parts Replaced:</p>
+                          <div className="flex flex-wrap gap-1.5 sm:gap-2">
                             {[repair.part1, repair.part2, repair.part3, repair.part4, repair.part5]
                               .filter(part => part && part !== '-' && part !== '')
                               .map((part, idx) => (
                                 <span 
                                   key={idx} 
-                                  className="inline-flex items-center gap-1.5 bg-gradient-to-r from-rose-100 to-pink-100 text-rose-700 text-sm font-semibold px-3 py-1.5 rounded-lg border-2 border-rose-300 shadow-sm"
+                                  className="inline-flex items-center gap-1 bg-gradient-to-r from-rose-100 to-pink-100 text-rose-700 text-xs sm:text-sm font-semibold px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border-2 border-rose-300 shadow-sm"
                                 >
-                                  <Layers className="w-3 h-3" />
-                                  {part}
+                                  <Layers className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                                  <span className="truncate max-w-[100px]">{part}</span>
                                 </span>
                               ))}
                           </div>
@@ -516,9 +502,9 @@ const ProductView = () => {
                       )}
 
                       {repair.remarks && repair.remarks.trim() !== '-' && (
-                        <div className="mt-3 pt-3 border-t-2 border-dashed border-gray-200">
-                          <p className="text-sm font-bold text-gray-700 mb-2">Remarks:</p>
-                          <p className="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg border border-gray-200">
+                        <div className="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t-2 border-dashed border-gray-200">
+                          <p className="text-xs sm:text-sm font-bold text-gray-700 mb-2">Remarks:</p>
+                          <p className="text-xs sm:text-sm text-gray-600 bg-gray-50 p-2 sm:p-3 rounded-lg border border-gray-200">
                             {repair.remarks}
                           </p>
                         </div>
@@ -527,19 +513,19 @@ const ProductView = () => {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-12 bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl border-2 border-rose-200">
-                  <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-rose-200 to-pink-200 flex items-center justify-center mb-4">
-                    <History className="w-8 h-8 text-rose-600" />
+                <div className="text-center py-8 sm:py-12 bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl border-2 border-rose-200">
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto rounded-full bg-gradient-to-br from-rose-200 to-pink-200 flex items-center justify-center mb-3 sm:mb-4">
+                    <History className="w-6 h-6 sm:w-8 sm:h-8 text-rose-600" />
                   </div>
-                  <p className="text-rose-700 font-bold text-lg">No repair history</p>
-                  <p className="text-rose-600 text-sm mt-1">No repairs recorded for this product</p>
+                  <p className="text-rose-700 font-bold text-base sm:text-lg">No repair history</p>
+                  <p className="text-rose-600 text-xs sm:text-sm mt-1">No repairs recorded for this product</p>
                 </div>
               )}
             </div>
           </CollapsibleSection>
 
-          {/* Notes & Remarks */}
-          {(product.internalNotes || product.usageRemarks || product.repairRemarks) && (
+          {/* Notes & Remarks - Removed usageRemarks */}
+          {(product.internalNotes || product.repairRemarks) && (
             <CollapsibleSection
               title="Notes & Remarks"
               icon={Clipboard}
@@ -547,23 +533,17 @@ const ProductView = () => {
               onToggle={() => toggleSection('notes')}
               gradient="from-amber-500 to-orange-600"
             >
-              <div className="space-y-3">
+              <div className="space-y-2 sm:space-y-3">
                 {product.internalNotes && (
-                  <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border-2 border-amber-200 shadow-sm">
-                    <h4 className="font-bold text-amber-800 mb-2 text-sm">Internal Notes</h4>
-                    <p className="text-gray-700 text-sm leading-relaxed">{product.internalNotes}</p>
-                  </div>
-                )}
-                {product.usageRemarks && (
-                  <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border-2 border-blue-200 shadow-sm">
-                    <h4 className="font-bold text-blue-800 mb-2 text-sm">Usage Remarks</h4>
-                    <p className="text-gray-700 text-sm leading-relaxed">{product.usageRemarks}</p>
+                  <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-3 sm:p-4 border-2 border-amber-200 shadow-sm">
+                    <h4 className="font-bold text-amber-800 mb-1 sm:mb-2 text-xs sm:text-sm">Internal Notes</h4>
+                    <p className="text-gray-700 text-xs sm:text-sm leading-relaxed break-words">{product.internalNotes}</p>
                   </div>
                 )}
                 {product.repairRemarks && (
-                  <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl p-4 border-2 border-rose-200 shadow-sm">
-                    <h4 className="font-bold text-rose-800 mb-2 text-sm">Repair Remarks</h4>
-                    <p className="text-gray-700 text-sm leading-relaxed">{product.repairRemarks}</p>
+                  <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl p-3 sm:p-4 border-2 border-rose-200 shadow-sm">
+                    <h4 className="font-bold text-rose-800 mb-1 sm:mb-2 text-xs sm:text-sm">Repair Remarks</h4>
+                    <p className="text-gray-700 text-xs sm:text-sm leading-relaxed break-words">{product.repairRemarks}</p>
                   </div>
                 )}
               </div>
@@ -580,11 +560,11 @@ const ProductView = () => {
               gradient="from-pink-500 to-rose-600"
             >
               <div className="flex flex-col items-center">
-                <div className="relative group">
+                <div className="relative group w-full">
                   <img 
                     src={product.image_url} 
                     alt={product.productName}
-                    className="w-full max-w-md h-auto rounded-2xl border-4 border-white shadow-2xl group-hover:scale-105 transition-transform duration-300"
+                    className="w-full max-w-md mx-auto h-auto rounded-2xl border-4 border-white shadow-2xl group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </div>
@@ -592,11 +572,11 @@ const ProductView = () => {
                   href={product.image_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 mt-3 sm:mt-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-2 sm:py-3 px-4 sm:px-6 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-sm sm:text-base"
                 >
-                  <Download className="w-4 h-4" />
+                  <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   Download Image
-                  <ExternalLink className="w-4 h-4" />
+                  <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </a>
               </div>
             </CollapsibleSection>
@@ -607,49 +587,49 @@ const ProductView = () => {
   );
 };
 
-// Helper Components with Modern Styling
+// Helper Components with Modern Styling - Mobile Optimized
 const StatCard = ({ icon: Icon, value, label, gradient }) => (
-  <div className="bg-white rounded-2xl border-2 border-gray-200 p-4 text-center hover:shadow-xl transition-all duration-200 transform hover:-translate-y-1">
-    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br ${gradient} text-white mb-3 shadow-lg`}>
-      <Icon className="w-6 h-6" />
+  <div className="bg-white rounded-xl sm:rounded-2xl border border-gray-200 sm:border-2 p-2 sm:p-4 text-center hover:shadow-lg sm:hover:shadow-xl transition-all duration-200 transform hover:-translate-y-1">
+    <div className={`inline-flex items-center justify-center w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br ${gradient} text-white mb-1 sm:mb-3 shadow-md sm:shadow-lg`}>
+      <Icon className="w-4 h-4 sm:w-6 sm:h-6" />
     </div>
-    <p className="text-lg font-bold text-gray-900 truncate">{value}</p>
-    <p className="text-xs text-gray-600 truncate font-medium uppercase tracking-wide mt-1">{label}</p>
+    <p className="text-sm sm:text-lg font-bold text-gray-900 truncate px-1">{value}</p>
+    <p className="text-[10px] sm:text-xs text-gray-600 truncate font-medium uppercase tracking-wide mt-0.5 sm:mt-1">{label}</p>
   </div>
 );
 
 const CollapsibleSection = ({ title, icon: Icon, children, isExpanded, onToggle, gradient }) => (
-  <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-md hover:shadow-xl transition-all duration-200">
+  <div className="bg-white rounded-xl sm:rounded-2xl border border-gray-200 sm:border-2 shadow-md hover:shadow-lg sm:hover:shadow-xl transition-all duration-200">
     <button
       onClick={onToggle}
-      className="w-full px-5 py-4 flex items-center justify-between hover:bg-gradient-to-r hover:from-gray-50 hover:to-transparent rounded-t-2xl transition-all duration-200 group"
+      className="w-full px-3 sm:px-5 py-3 sm:py-4 flex items-center justify-between hover:bg-gradient-to-r hover:from-gray-50 hover:to-transparent rounded-t-xl sm:rounded-t-2xl transition-all duration-200 group"
     >
-      <div className="flex items-center gap-3">
-        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-200`}>
-          <Icon className="w-5 h-5 text-white" />
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div className={`flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center shadow-md sm:shadow-lg group-hover:scale-110 transition-transform duration-200`}>
+          <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
         </div>
-        <h3 className="font-bold text-gray-900 text-left text-base">{title}</h3>
+        <h3 className="font-bold text-gray-900 text-left text-sm sm:text-base truncate">{title}</h3>
       </div>
-      <div className={`transform transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}>
-        <ChevronDown className="w-5 h-5 text-gray-500" />
+      <div className={`flex-shrink-0 transform transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}>
+        <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
       </div>
     </button>
     {isExpanded && (
-      <div className="px-5 py-4 border-t-2 border-gray-100">
+      <div className="px-3 sm:px-5 py-3 sm:py-4 border-t border-gray-100 sm:border-t-2">
         {children}
       </div>
     )}
   </div>
 );
 
-const InfoField = ({ label, value, highlight, icon }) => (
-  <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg hover:bg-gradient-to-r hover:from-gray-50 hover:to-transparent transition-all duration-200 border border-transparent hover:border-gray-200">
-    <div className="flex items-center gap-2 mb-1 sm:mb-0">
-      {icon && <span className="text-gray-400">{icon}</span>}
-      <span className="text-sm text-gray-600 font-medium">{label}</span>
+const InfoField = ({ label, value, highlight, icon, isContact }) => (
+  <div className="flex items-center justify-between py-1.5 sm:py-2 px-2 rounded-lg hover:bg-gradient-to-r hover:from-gray-50 hover:to-transparent transition-all duration-200">
+    <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+      {icon && <span className="flex-shrink-0 text-gray-400">{icon}</span>}
+      <span className="text-xs sm:text-sm text-gray-600 font-medium truncate">{label}</span>
     </div>
-    <span className={`text-sm font-bold text-right truncate max-w-[60%] ${
-      highlight ? 'text-green-600' : 'text-gray-900'
+    <span className={`text-xs sm:text-sm font-bold text-right truncate ml-2 max-w-[50%] sm:max-w-[60%] ${
+      highlight ? 'text-green-600' : isContact ? 'text-blue-600' : 'text-gray-900'
     }`}>
       {value || '-'}
     </span>
