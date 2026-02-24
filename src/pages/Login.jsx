@@ -54,7 +54,7 @@ const Login = () => {
                     <img
                         src={logo}
                         alt="Company Logo"
-                        className="h-20 object-contain"
+                        className="h-35 object-contain"
                     />
                 </div>
 

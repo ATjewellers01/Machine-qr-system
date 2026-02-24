@@ -3,7 +3,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import QRCode from 'qrcode';
 
 
-import { 
+import {
     X, Download, FileText, RefreshCw, Loader, AlertCircle,
     Package, Printer, Settings, Globe, Building, User
 } from 'lucide-react';
@@ -16,9 +16,9 @@ import CompanyLogo from '../assets/logo.png';
 // Product QR Card Component with Logo
 const ProductQRCard = ({ product, baseUrl, showLogo = true }) => {
     if (!product || !product.sn) return null;
-    
+
     const productUrl = `${baseUrl}/#/product/${product.sn}`;
-    
+
     return (
         <div className="bg-white p-4 rounded-xl border border-slate-200 text-center hover:shadow-md transition-all duration-300 hover:border-light-blue-300 group">
             {/* QR Code with Logo Overlay */}
@@ -34,9 +34,9 @@ const ProductQRCard = ({ product, baseUrl, showLogo = true }) => {
                 />
                 {showLogo && (
                     <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-md border border-light-blue-300 flex items-center justify-center shadow-sm">
-                        <img 
-                            src={CompanyLogo} 
-                            alt="Company Logo" 
+                        <img
+                            src={CompanyLogo}
+                            alt="Company Logo"
                             className="w-6 h-6 object-contain"
                             onError={(e) => {
                                 console.error('Failed to load logo image');
@@ -51,7 +51,7 @@ const ProductQRCard = ({ product, baseUrl, showLogo = true }) => {
                     </div>
                 )}
             </div>
-            
+
             {/* Product Info */}
             <div className="mt-3 space-y-1">
                 <div className="flex items-center justify-center gap-2">
@@ -80,7 +80,7 @@ const ProductQRCard = ({ product, baseUrl, showLogo = true }) => {
                     </p>
                 )}
             </div>
-            
+
             {/* URL Info */}
             <div className="mt-3 p-2 bg-slate-50 rounded border border-slate-200">
                 <div className="flex items-center justify-center gap-1 mb-1">
@@ -105,7 +105,7 @@ const BulkQRModal = ({ isOpen, onClose, products: initialProducts }) => {
     const [searchTerm, setSearchTerm] = useState('');
 
     const baseUrl = window.location.origin;
-    
+
     // Fetch products from Google Sheets if not provided
     useEffect(() => {
         if (isOpen) {
@@ -117,29 +117,29 @@ const BulkQRModal = ({ isOpen, onClose, products: initialProducts }) => {
         try {
             setLoading(true);
             setError(null);
-            
+
             // Check if we have products in context/localStorage first
             const storedProducts = localStorage.getItem('products');
             if (storedProducts) {
                 const parsedProducts = JSON.parse(storedProducts);
                 setProducts(parsedProducts);
-                
+
                 // Initialize selection
                 setSelectedProducts(parsedProducts.map(p => p.sn).filter(sn => sn));
             }
-            
+
             // Try to fetch fresh data from Google Sheets
             try {
-                const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyKUvX_uKYhR0j1lfZ1C7Qb2u9bygHTzf__nbuYE1atWWlEikxYQdklOvfSy5D0BYQJ/exec";
-                
+                const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyumFrT3CLEwjjtAbfsjW_9SuluuMR1AWQLDAoUu2oSL6H4JS7nXNCgp1_tHasKBZtH/exec";
+
                 const response = await fetch(`${APP_SCRIPT_URL}?sheet=Products&timestamp=${Date.now()}`);
                 const result = await response.json();
-                
+
                 if (result.success && result.data) {
                     const sheetData = result.data;
                     const headers = sheetData[0];
                     const rows = sheetData.slice(1);
-                    
+
                     // Map headers to product properties based on your sheet structure
                     const productList = rows.map((row, index) => {
                         return {
@@ -162,12 +162,12 @@ const BulkQRModal = ({ isOpen, onClose, products: initialProducts }) => {
                             priority: row[24] || 'Normal', // Priority
                         };
                     }).filter(product => product.sn && product.sn !== 'N/A');
-                    
+
                     setProducts(productList);
-                    
+
                     // Initialize selection with all valid products
                     setSelectedProducts(productList.map(p => p.sn).filter(sn => sn));
-                    
+
                     // Store in localStorage for offline use
                     localStorage.setItem('products', JSON.stringify(productList));
                 }
@@ -175,7 +175,7 @@ const BulkQRModal = ({ isOpen, onClose, products: initialProducts }) => {
                 console.log('Using cached products, fetch failed:', fetchError.message);
                 // Continue with stored products if fetch fails
             }
-            
+
         } catch (err) {
             console.error('Error processing products:', err);
             setError('Failed to load products. Using cached data if available.');
@@ -187,7 +187,7 @@ const BulkQRModal = ({ isOpen, onClose, products: initialProducts }) => {
     // Filter products based on search
     const filteredProducts = products.filter(product => {
         if (!searchTerm) return true;
-        
+
         const searchLower = searchTerm.toLowerCase();
         return (
             (product.sn && product.sn.toLowerCase().includes(searchLower)) ||
@@ -221,124 +221,124 @@ const BulkQRModal = ({ isOpen, onClose, products: initialProducts }) => {
     };
 
     // Get selected product objects
-    const selectedProductObjects = filteredProducts.filter(p => 
+    const selectedProductObjects = filteredProducts.filter(p =>
         selectedProducts.includes(p.sn)
     );
 
     // Enhanced PDF generation with company logo
-  // BETTER SOLUTION: Use the QRCodeSVG component properly
-const generatePDF = async () => {
-  if (selectedProductObjects.length === 0) {
-    alert('Please select at least one product');
-    return;
-  }
+    // BETTER SOLUTION: Use the QRCodeSVG component properly
+    const generatePDF = async () => {
+        if (selectedProductObjects.length === 0) {
+            alert('Please select at least one product');
+            return;
+        }
 
-  setGeneratingPDF(true);
+        setGeneratingPDF(true);
 
-  try {
-    const pdf = new jsPDF('p', 'mm', 'a4');
+        try {
+            const pdf = new jsPDF('p', 'mm', 'a4');
 
-    const pageWidth = 210;
-    const pageHeight = 297;
-    const margin = 15;
+            const pageWidth = 210;
+            const pageHeight = 297;
+            const margin = 15;
 
-    const qrSize = 38; // mm
-    const colGap = 10;
-    const rowGap = 18;
-    const cols = 4;
+            const qrSize = 38; // mm
+            const colGap = 10;
+            const rowGap = 18;
+            const cols = 4;
 
-    let x = margin;
-    let y = margin + 10;
-    let col = 0;
+            let x = margin;
+            let y = margin + 10;
+            let col = 0;
 
-    // 🔹 Load logo once
-    const logoImg = new Image();
-    logoImg.src = CompanyLogo;
-    await new Promise((res) => (logoImg.onload = res));
+            // 🔹 Load logo once
+            const logoImg = new Image();
+            logoImg.src = CompanyLogo;
+            await new Promise((res) => (logoImg.onload = res));
 
-    for (let i = 0; i < selectedProductObjects.length; i++) {
-      const product = selectedProductObjects[i];
-      const productUrl = `${baseUrl}/#/product/${product.sn}`;
+            for (let i = 0; i < selectedProductObjects.length; i++) {
+                const product = selectedProductObjects[i];
+                const productUrl = `${baseUrl}/#/product/${product.sn}`;
 
-      // 1️⃣ Create canvas
-      const canvas = document.createElement('canvas');
-      const size = 512;
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
+                // 1️⃣ Create canvas
+                const canvas = document.createElement('canvas');
+                const size = 512;
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
 
-      // 2️⃣ Generate QR
-     await QRCode.toCanvas(canvas, productUrl, {
-  width: size,
-  margin: 4, // IMPORTANT: quiet zone
-  errorCorrectionLevel: 'H',
-  color: {
-    dark: '#0f172a',
-    light: '#ffffff',
-  },
-});
+                // 2️⃣ Generate QR
+                await QRCode.toCanvas(canvas, productUrl, {
+                    width: size,
+                    margin: 4, // IMPORTANT: quiet zone
+                    errorCorrectionLevel: 'H',
+                    color: {
+                        dark: '#0f172a',
+                        light: '#ffffff',
+                    },
+                });
 
-         const logoSize = size * 0.16; // ✅ 16% ONLY
-        const logoX = (size - logoSize) / 2;
-        const logoY = (size - logoSize) / 2;
+                const logoSize = size * 0.16; // ✅ 16% ONLY
+                const logoX = (size - logoSize) / 2;
+                const logoY = (size - logoSize) / 2;
 
-     ctx.fillStyle = '#ffffff';
-ctx.fillRect(
-  logoX - 14,
-  logoY - 14,
-  logoSize + 28,
-  logoSize + 28
-);
-      // 4️⃣ Draw logo
-ctx.drawImage(logoImg, logoX, logoY, logoSize, logoSize);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(
+                    logoX - 14,
+                    logoY - 14,
+                    logoSize + 28,
+                    logoSize + 28
+                );
+                // 4️⃣ Draw logo
+                ctx.drawImage(logoImg, logoX, logoY, logoSize, logoSize);
 
-      // 5️⃣ Convert to image
-      const qrImage = canvas.toDataURL('image/png');
+                // 5️⃣ Convert to image
+                const qrImage = canvas.toDataURL('image/png');
 
-      // 6️⃣ Page break
-      if (y + qrSize > pageHeight - margin) {
-        pdf.addPage();
-        x = margin;
-        y = margin;
-        col = 0;
-      }
+                // 6️⃣ Page break
+                if (y + qrSize > pageHeight - margin) {
+                    pdf.addPage();
+                    x = margin;
+                    y = margin;
+                    col = 0;
+                }
 
-      // 7️⃣ Add QR to PDF
-      pdf.addImage(qrImage, 'PNG', x, y, qrSize, qrSize);
+                // 7️⃣ Add QR to PDF
+                pdf.addImage(qrImage, 'PNG', x, y, qrSize, qrSize);
 
-      // 8️⃣ Labels
-      pdf.setFontSize(8);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text(product.sn, x + qrSize / 2, y + qrSize + 4, { align: 'center' });
+                // 8️⃣ Labels
+                pdf.setFontSize(8);
+                pdf.setFont('helvetica', 'bold');
+                pdf.text(product.sn, x + qrSize / 2, y + qrSize + 4, { align: 'center' });
 
-      pdf.setFontSize(6);
-      pdf.setFont('helvetica', 'normal');
-      pdf.text(
-        product.productName?.substring(0, 20) || '',
-        x + qrSize / 2,
-        y + qrSize + 8,
-        { align: 'center' }
-      );
+                pdf.setFontSize(6);
+                pdf.setFont('helvetica', 'normal');
+                pdf.text(
+                    product.productName?.substring(0, 20) || '',
+                    x + qrSize / 2,
+                    y + qrSize + 8,
+                    { align: 'center' }
+                );
 
-      // 9️⃣ Grid layout
-      col++;
-      if (col >= cols) {
-        col = 0;
-        x = margin;
-        y += qrSize + rowGap;
-      } else {
-        x += qrSize + colGap;
-      }
-    }
+                // 9️⃣ Grid layout
+                col++;
+                if (col >= cols) {
+                    col = 0;
+                    x = margin;
+                    y += qrSize + rowGap;
+                } else {
+                    x += qrSize + colGap;
+                }
+            }
 
-    pdf.save(`asset-qrcodes-${Date.now()}.pdf`);
-  } catch (err) {
-    console.error('QR PDF error:', err);
-    alert('Failed to generate QR PDF');
-  } finally {
-    setGeneratingPDF(false);
-  }
-};
+            pdf.save(`asset-qrcodes-${Date.now()}.pdf`);
+        } catch (err) {
+            console.error('QR PDF error:', err);
+            alert('Failed to generate QR PDF');
+        } finally {
+            setGeneratingPDF(false);
+        }
+    };
 
 
 
@@ -365,7 +365,7 @@ ctx.drawImage(logoImg, logoX, logoY, logoSize, logoSize);
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
-                        <button 
+                        <button
                             onClick={refreshProducts}
                             disabled={loading}
                             className="text-white/80 hover:text-white p-2 hover:bg-white/10 rounded-lg transition-colors disabled:opacity-50"
@@ -373,7 +373,7 @@ ctx.drawImage(logoImg, logoX, logoY, logoSize, logoSize);
                         >
                             <RefreshCw size={20} className={loading ? 'animate-spin' : ''} />
                         </button>
-                        <button 
+                        <button
                             onClick={onClose}
                             className="text-white/80 hover:text-white p-2 hover:bg-white/10 rounded-lg transition-colors"
                         >
@@ -405,7 +405,7 @@ ctx.drawImage(logoImg, logoX, logoY, logoSize, logoSize);
                                 onClick={toggleSelectAll}
                                 className="px-4 py-2.5 border border-slate-200 bg-white text-slate-700 rounded-xl hover:bg-slate-50 transition-colors text-sm font-medium"
                             >
-                                {selectedProducts.length === filteredProducts.length ? 
+                                {selectedProducts.length === filteredProducts.length ?
                                     'Deselect All' : 'Select All'}
                             </button>
                             <div className="text-sm text-slate-600">
@@ -461,11 +461,11 @@ ctx.drawImage(logoImg, logoX, logoY, logoSize, logoSize);
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                                 {filteredProducts.map((product) => (
                                     <div key={product.id || product.sn} className="relative">
-                                        <div 
+                                        <div
                                             onClick={() => toggleProductSelection(product.sn)}
                                             className={`cursor-pointer transition-all duration-300 ${selectedProducts.includes(product.sn) ? 'ring-2 ring-light-blue-500 ring-offset-2' : ''}`}
                                         >
-                                            <ProductQRCard 
+                                            <ProductQRCard
                                                 product={product}
                                                 baseUrl={baseUrl}
                                                 showLogo={true}
@@ -488,7 +488,7 @@ ctx.drawImage(logoImg, logoX, logoY, logoSize, logoSize);
 
                 {/* Footer */}
                 <div className="p-4 border-t border-slate-200 bg-white shrink-0">
-                            
+
 
                     <button
                         onClick={generatePDF}
@@ -507,7 +507,7 @@ ctx.drawImage(logoImg, logoX, logoY, logoSize, logoSize);
                             </>
                         )}
                     </button>
-                    
+
                     <div className="flex flex-col md:flex-row justify-between items-center mt-3 text-xs text-slate-500">
                         <div className="flex items-center gap-2">
                             <div className="w-2 h-2 rounded-full bg-light-blue-500"></div>

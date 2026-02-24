@@ -346,9 +346,9 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
     // Auto-generate serial number
     const generateSerialNumber = async () => {
         try {
-            const response = await fetch('https://script.google.com/macros/s/AKfycbyKUvX_uKYhR0j1lfZ1C7Qb2u9bygHTzf__nbuYE1atWWlEikxYQdklOvfSy5D0BYQJ/exec?action=getNextSN');
+            const response = await fetch('https://script.google.com/macros/s/AKfycbyumFrT3CLEwjjtAbfsjW_9SuluuMR1AWQLDAoUu2oSL6H4JS7nXNCgp1_tHasKBZtH/exec?action=getNextSN');
             const data = await response.json();
-
+  
             if (data.success && data.nextSN) {
                 // Format as SN-0001, SN-0002, etc.
                 const snNumber = data.nextSN.toString().padStart(4, '0');
@@ -465,7 +465,7 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
       console.log("Uploading to Google Apps Script...");
 
       const response = await fetch(
-        'https://script.google.com/macros/s/AKfycbyKUvX_uKYhR0j1lfZ1C7Qb2u9bygHTzf__nbuYE1atWWlEikxYQdklOvfSy5D0BYQJ/exec',
+        'https://script.google.com/macros/s/AKfycbyumFrT3CLEwjjtAbfsjW_9SuluuMR1AWQLDAoUu2oSL6H4JS7nXNCgp1_tHasKBZtH/exec',
         {
           method: 'POST',
           headers: {
@@ -516,7 +516,7 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
     // Helper function to submit data to specific sheet
     const submitToSheet = async (sheetName, rowData) => {
         try {
-            const response = await fetch('https://script.google.com/macros/s/AKfycbyKUvX_uKYhR0j1lfZ1C7Qb2u9bygHTzf__nbuYE1atWWlEikxYQdklOvfSy5D0BYQJ/exec', {
+            const response = await fetch('https://script.google.com/macros/s/AKfycbyumFrT3CLEwjjtAbfsjW_9SuluuMR1AWQLDAoUu2oSL6H4JS7nXNCgp1_tHasKBZtH/exec', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -544,7 +544,7 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
     // Update data in specific sheet
     const updateInSheet = async (sheetName, rowIndex, rowData) => {
         try {
-            const response = await fetch('https://script.google.com/macros/s/AKfycbyKUvX_uKYhR0j1lfZ1C7Qb2u9bygHTzf__nbuYE1atWWlEikxYQdklOvfSy5D0BYQJ/exec', {
+            const response = await fetch('https://script.google.com/macros/s/AKfycbyumFrT3CLEwjjtAbfsjW_9SuluuMR1AWQLDAoUu2oSL6H4JS7nXNCgp1_tHasKBZtH/exec', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',

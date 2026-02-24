@@ -29,7 +29,7 @@ const Settings = () => {
         status: 'Active'
     });
 
-    const apiUrl = "https://script.google.com/macros/s/AKfycbyKUvX_uKYhR0j1lfZ1C7Qb2u9bygHTzf__nbuYE1atWWlEikxYQdklOvfSy5D0BYQJ/exec";
+    const apiUrl = "https://script.google.com/macros/s/AKfycbyumFrT3CLEwjjtAbfsjW_9SuluuMR1AWQLDAoUu2oSL6H4JS7nXNCgp1_tHasKBZtH/exec";
     const sheetName = "USER";
 
     // Fetch users from Google Sheet - UPDATED to match your AuthContext pattern
