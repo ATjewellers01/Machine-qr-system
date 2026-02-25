@@ -348,7 +348,7 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
         try {
             const response = await fetch('https://script.google.com/macros/s/AKfycbyumFrT3CLEwjjtAbfsjW_9SuluuMR1AWQLDAoUu2oSL6H4JS7nXNCgp1_tHasKBZtH/exec?action=getNextSN');
             const data = await response.json();
-  
+
             if (data.success && data.nextSN) {
                 // Format as SN-0001, SN-0002, etc.
                 const snNumber = data.nextSN.toString().padStart(4, '0');
@@ -424,88 +424,88 @@ const AddProductModal = ({ isOpen, onClose, product = null }) => {
     };
 
     // ✅ FIXED: Improved image upload with better error handling
- const handleImageUpload = async (e) => {
-  const files = Array.from(e.target.files);
-  if (!files.length) return;
+    const handleImageUpload = async (e) => {
+        const files = Array.from(e.target.files);
+        if (!files.length) return;
 
-  setImageUploading(true);
-  setSubmitError(null);
+        setImageUploading(true);
+        setSubmitError(null);
 
-  try {
-    for (const file of files) {
-      // Size check (10MB)
-      if (file.size > 10 * 1024 * 1024) {
-        throw new Error(`${file.name} exceeds 10MB limit`);
-      }
+        try {
+            for (const file of files) {
+                // Size check (10MB)
+                if (file.size > 10 * 1024 * 1024) {
+                    throw new Error(`${file.name} exceeds 10MB limit`);
+                }
 
-      // Convert to base64
-      const base64 = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          // Extract only the base64 part (remove data:image/...;base64, prefix)
-          const result = reader.result.split(',')[1];
-          resolve(result);
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
+                // Convert to base64
+                const base64 = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        // Extract only the base64 part (remove data:image/...;base64, prefix)
+                        const result = reader.result.split(',')[1];
+                        resolve(result);
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
 
-      console.log("Base64 length:", base64.length);
-      console.log("File name:", file.name);
-      console.log("MIME type:", file.type);
+                console.log("Base64 length:", base64.length);
+                console.log("File name:", file.name);
+                console.log("MIME type:", file.type);
 
-      // Create URLSearchParams for proper form encoding
-      const formData = new URLSearchParams();
-      formData.append('action', 'uploadFile');
-      formData.append('fileName', file.name);
-      formData.append('mimeType', file.type);
-      formData.append('base64Data', base64);
-      formData.append('folderId', '1nJIhEL_6BTLuZ3mu3XLPJOES-95ZlFwf');
+                // Create URLSearchParams for proper form encoding
+                const formData = new URLSearchParams();
+                formData.append('action', 'uploadFile');
+                formData.append('fileName', file.name);
+                formData.append('mimeType', file.type);
+                formData.append('base64Data', base64);
+                formData.append('folderId', '1PpoudqTLQp1nEI4rTVbmiGYxZiAjYxjU');
 
-      console.log("Uploading to Google Apps Script...");
+                console.log("Uploading to Google Apps Script...");
 
-      const response = await fetch(
-        'https://script.google.com/macros/s/AKfycbyumFrT3CLEwjjtAbfsjW_9SuluuMR1AWQLDAoUu2oSL6H4JS7nXNCgp1_tHasKBZtH/exec',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-          },
-          body: formData.toString()
+                const response = await fetch(
+                    'https://script.google.com/macros/s/AKfycbyumFrT3CLEwjjtAbfsjW_9SuluuMR1AWQLDAoUu2oSL6H4JS7nXNCgp1_tHasKBZtH/exec',
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString()
+                    }
+                );
+
+                console.log("Response status:", response.status);
+
+                const result = await response.json();
+                console.log("Upload result:", result);
+
+                if (!result.success) {
+                    throw new Error(result.error || "Upload failed");
+                }
+
+                // Add to uploaded images array
+                setUploadedImages(prev => [
+                    ...prev,
+                    {
+                        name: file.name,
+                        url: result.fileUrl,
+                        size: (file.size / 1024 / 1024).toFixed(2) + " MB",
+                        driveId: result.fileId
+                    }
+                ]);
+
+                console.log("✓ Image uploaded successfully:", result.fileUrl);
+            }
+
+        } catch (err) {
+            console.error("Upload error:", err);
+            setSubmitError(`Upload failed: ${err.message}`);
+        } finally {
+            setImageUploading(false);
+            e.target.value = ""; // Reset file input
         }
-      );
-
-      console.log("Response status:", response.status);
-      
-      const result = await response.json();
-      console.log("Upload result:", result);
-
-      if (!result.success) {
-        throw new Error(result.error || "Upload failed");
-      }
-
-      // Add to uploaded images array
-      setUploadedImages(prev => [
-        ...prev,
-        {
-          name: file.name,
-          url: result.fileUrl,
-          size: (file.size / 1024 / 1024).toFixed(2) + " MB",
-          driveId: result.fileId
-        }
-      ]);
-
-      console.log("✓ Image uploaded successfully:", result.fileUrl);
-    }
-
-  } catch (err) {
-    console.error("Upload error:", err);
-    setSubmitError(`Upload failed: ${err.message}`);
-  } finally {
-    setImageUploading(false);
-    e.target.value = ""; // Reset file input
-  }
-};
+    };
 
     // Remove uploaded image
     const removeImage = (index) => {
